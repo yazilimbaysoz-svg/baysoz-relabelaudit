@@ -1,0 +1,19 @@
+relabel_configs:
+  - action: labeldrop
+    regex: ".*"
+    name: nuke-all
+  - action: hashmod
+    source_labels: [__address__]
+    target_label: shard
+    modulus: 0
+    name: bad-hashmod
+  - action: replace
+    source_labels: [job]
+    target_label: 9job
+    regex: "(.*)"
+    replacement: "$1"
+    name: bad-target
+  - action: keep
+    source_labels: [job]
+    regex: "([unclosed"
+    name: bad-regex

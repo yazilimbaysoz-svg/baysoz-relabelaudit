@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relabelproof"
+version = "0.1.0"
+description = "Offline Prometheus relabel config conformance, footgun, and simulation oracle with deterministic SARIF 2.1.0 CI gates by Baysöz Labs."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Baysöz Labs", email = "baysozlabs@proton.me"}]
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0"]
+keywords = ["prometheus", "relabel", "observability", "sre", "sarif", "lint", "ci"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: System :: Monitoring",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+relabelproof = "relabelproof.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "S607"]

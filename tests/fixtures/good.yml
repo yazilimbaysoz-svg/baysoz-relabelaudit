@@ -1,0 +1,20 @@
+relabel_configs:
+  - action: keep
+    source_labels: [job]
+    regex: "api|web"
+    name: keep-known-jobs
+  - action: replace
+    source_labels: [__meta_kubernetes_pod_name]
+    target_label: pod
+    regex: "(.*)"
+    replacement: "$1"
+    name: set-pod
+  - action: replace
+    source_labels: [__address__]
+    target_label: instance
+    regex: "([^:]+):.*"
+    replacement: "$1"
+    name: normalize-instance
+  - action: labeldrop
+    regex: "__meta_.*"
+    name: drop-meta
