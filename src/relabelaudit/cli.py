@@ -14,17 +14,17 @@ from .engine import (
 )
 
 
-VENDOR_BANNER = f"relabelproof {__version__} — Baysöz Labs <{__email__}>"
+VENDOR_BANNER = f"relabelaudit {__version__} — Baysöz Labs <{__email__}>"
 
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="relabelproof",
+        prog="relabelaudit",
         description=(
             "Offline Prometheus relabel config conformance, footgun, and simulation oracle "
             "with deterministic SARIF 2.1.0 CI gates by Baysöz Labs (baysozlabs@proton.me)."
         ),
-        epilog="Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-relabelproof",
+        epilog="Baysöz Labs <baysozlabs@proton.me> — https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit",
     )
     p.add_argument("--version", action="version", version=VENDOR_BANNER)
 
@@ -142,7 +142,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     try:
         report = analyze_file(args.file)
     except RelabelProofError as e:
-        print(f"relabelproof: error: {e}", file=sys.stderr)
+        print(f"relabelaudit: error: {e}", file=sys.stderr)
         return 2
 
     if args.format == "json":
@@ -167,20 +167,20 @@ def cmd_simulate(args: argparse.Namespace) -> int:
     try:
         labels = json.loads(args.labels)
     except json.JSONDecodeError as e:
-        print(f"relabelproof: error: --labels must be valid JSON: {e}", file=sys.stderr)
+        print(f"relabelaudit: error: --labels must be valid JSON: {e}", file=sys.stderr)
         return 2
     if not isinstance(labels, dict) or not all(
         isinstance(k, str) and isinstance(v, str) for k, v in labels.items()
     ):
         print(
-            "relabelproof: error: --labels must be a JSON object of string keys/values",
+            "relabelaudit: error: --labels must be a JSON object of string keys/values",
             file=sys.stderr,
         )
         return 2
     try:
         report = simulate_file(args.file, labels)
     except RelabelProofError as e:
-        print(f"relabelproof: error: {e}", file=sys.stderr)
+        print(f"relabelaudit: error: {e}", file=sys.stderr)
         return 2
     if args.format == "json":
         out = json.dumps(report, indent=2, ensure_ascii=False)
@@ -193,7 +193,7 @@ def cmd_simulate(args: argparse.Namespace) -> int:
 def cmd_rules(args: argparse.Namespace) -> int:
     catalog = _rule_catalog()
     if args.format == "json":
-        payload = {"tool": "relabelproof", "vendor": "Baysöz Labs", "rules": catalog}
+        payload = {"tool": "relabelaudit", "vendor": "Baysöz Labs", "rules": catalog}
         _emit(json.dumps(payload, indent=2, ensure_ascii=False), None)
     else:
         lines = [VENDOR_BANNER, "Built-in rules:"]

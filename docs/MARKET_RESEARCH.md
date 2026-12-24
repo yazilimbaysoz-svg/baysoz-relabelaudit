@@ -1,4 +1,4 @@
-# Market Research — relabelproof
+# Market Research — relabelaudit
 
 **Author:** Baysöz Labs <baysozlabs@proton.me>  
 **Date:** 2026-12-24  
@@ -35,7 +35,7 @@ Prometheus relabeling (`relabel_configs`, `metric_relabel_configs`, service-disc
 
 ## Product decision
 
-Build **relabelproof**: a small, offline, deterministic CLI/library that lints Prometheus relabel rule configs and simulates label outcomes.
+Build **relabelaudit**: a small, offline, deterministic CLI/library that lints Prometheus relabel rule configs and simulates label outcomes.
 
 ### Why this is needed
 

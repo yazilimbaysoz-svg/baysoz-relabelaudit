@@ -1,10 +1,10 @@
-# Architecture — relabelproof
+# Architecture — relabelaudit
 
 **Baysöz Labs** <baysozlabs@proton.me>
 
 ## Overview
 
-`relabelproof` is a deterministic offline oracle for Prometheus relabel rules. It has three layers:
+`relabelaudit` is a deterministic offline oracle for Prometheus relabel rules. It has three layers:
 
 1. **Parse/Normalize** (`engine.py`) — loads YAML, accepts common config shapes, validates rule objects into a typed model.
 2. **Analyze** (`rules.py`) — runs static conformance/footgun rules (RP001-RP015) over the normalized model.
@@ -27,7 +27,7 @@ YAML file -> load_rules_from_yaml_text() -> [RelabelRule]
 - `simulator.py` — pure simulation. Uses Python `re` fullmatch semantics and MD5 for hashmod (Prometheus-compatible modulus behavior) marked `usedforsecurity=False`.
 - `engine.py` — YAML loading, shape normalization, report/SARIF builders.
 - `cli.py` — argparse CLI, exit policy.
-- `__main__.py` — `python -m relabelproof`.
+- `__main__.py` — `python -m relabelaudit`.
 
 ## Determinism
 

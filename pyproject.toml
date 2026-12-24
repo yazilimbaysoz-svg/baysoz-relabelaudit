@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "relabelproof"
+name = "relabelaudit"
 version = "0.1.0"
 description = "Offline Prometheus relabel config conformance, footgun, and simulation oracle with deterministic SARIF 2.1.0 CI gates by Baysöz Labs."
 readme = "README.md"
@@ -21,12 +21,12 @@ classifiers = [
 ]
 
 [project.scripts]
-relabelproof = "relabelproof.cli:main"
+relabelaudit = "relabelaudit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof"
-Repository = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof"
-Issues = "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof/issues"
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit"
+Repository = "https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit/issues"
 
 [tool.setuptools]
 package-dir = {"" = "src"}

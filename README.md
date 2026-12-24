@@ -1,10 +1,10 @@
-# relabelproof
+# relabelaudit
 
-[![CI](https://github.com/yazilimbaysoz-svg/baysoz-relabelproof/actions/workflows/ci.yml/badge.svg)](https://github.com/yazilimbaysoz-svg/baysoz-relabelproof/actions/workflows/ci.yml)
+[![CI](https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-**relabelproof** is an offline Prometheus relabel config conformance, footgun, and simulation oracle with deterministic SARIF 2.1.0 CI gates.
+**relabelaudit** is an offline Prometheus relabel config conformance, footgun, and simulation oracle with deterministic SARIF 2.1.0 CI gates.
 
 Built and maintained by **Baysöz Labs** (`baysozlabs@proton.me`).
 
@@ -38,28 +38,28 @@ uv pip install -e .
 
 ```bash
 # Lint a relabel config (text)
-uv run relabelproof check tests/fixtures/bad.yml
+uv run relabelaudit check tests/fixtures/bad.yml
 
 # Lint with JSON / SARIF for CI
-uv run relabelproof check tests/fixtures/bad.yml --format json
-uv run relabelproof check tests/fixtures/bad.yml --format sarif --output relabelproof.sarif
+uv run relabelaudit check tests/fixtures/bad.yml --format json
+uv run relabelaudit check tests/fixtures/bad.yml --format sarif --output relabelaudit.sarif
 
 # Simulate a rule chain against a label set
-uv run relabelproof simulate tests/fixtures/good.yml \
+uv run relabelaudit simulate tests/fixtures/good.yml \
   --labels '{"__name__":"up","job":"api","__address__":"localhost:9090","__meta_kubernetes_pod_name":"mypod-1"}'
 
 # List built-in rules
-uv run relabelproof rules
+uv run relabelaudit rules
 ```
 
 ## Real CLI output
 
 ```text
-$ uv run relabelproof --version
-relabelproof 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
+$ uv run relabelaudit --version
+relabelaudit 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
 
-$ uv run relabelproof check tests/fixtures/bad.yml
-relabelproof 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
+$ uv run relabelaudit check tests/fixtures/bad.yml
+relabelaudit 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
 Source: tests/fixtures/bad.yml
 Rules:  4
 Result: FAIL (errors=4 warnings=0 infos=0)
@@ -68,8 +68,8 @@ Result: FAIL (errors=4 warnings=0 infos=0)
 - ERROR RP004 [bad-target] (target_label): invalid target_label '9job'
 - ERROR RP002 [bad-regex] (regex): invalid regex '([unclosed': missing ), unterminated subpattern at position 0
 
-$ uv run relabelproof simulate tests/fixtures/good.yml --labels '{"__name__":"up","job":"api","__address__":"localhost:9090","__meta_kubernetes_pod_name":"mypod-1"}'
-relabelproof 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
+$ uv run relabelaudit simulate tests/fixtures/good.yml --labels '{"__name__":"up","job":"api","__address__":"localhost:9090","__meta_kubernetes_pod_name":"mypod-1"}'
+relabelaudit 0.1.0 — Baysöz Labs <baysozlabs@proton.me>
 Source: tests/fixtures/good.yml
 Rules:  4
 Dropped: False

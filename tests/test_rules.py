@@ -1,5 +1,5 @@
-from relabelproof.engine import analyze_rules
-from relabelproof.model import RelabelRule
+from relabelaudit.engine import analyze_rules
+from relabelaudit.model import RelabelRule
 
 
 def _ids(findings):

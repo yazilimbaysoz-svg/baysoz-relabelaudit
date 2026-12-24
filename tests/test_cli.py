@@ -9,7 +9,7 @@ FIX = ROOT / "tests" / "fixtures"
 
 def run(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", "relabelproof", *args],
+        [sys.executable, "-m", "relabelaudit", *args],
         cwd=str(cwd or ROOT),
         text=True,
         capture_output=True,
@@ -22,7 +22,7 @@ def test_version():
     assert r.returncode == 0
     assert "Baysöz Labs" in r.stdout
     assert "baysozlabs@proton.me" in r.stdout
-    assert "relabelproof" in r.stdout
+    assert "relabelaudit" in r.stdout
 
 
 def test_help():
@@ -57,7 +57,7 @@ def test_check_sarif_output():
     data = json.loads(r.stdout)
     assert data["version"] == "2.1.0"
     run0 = data["runs"][0]
-    assert run0["tool"]["driver"]["name"] == "relabelproof"
+    assert run0["tool"]["driver"]["name"] == "relabelaudit"
     assert run0["tool"]["driver"]["organization"] == "Baysöz Labs"
     assert len(run0["results"]) >= 1
 

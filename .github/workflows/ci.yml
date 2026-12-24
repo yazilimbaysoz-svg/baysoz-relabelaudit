@@ -31,7 +31,7 @@ jobs:
         run: uvx semgrep --config p/default --error .
       - name: CLI smoke
         run: |
-          uv run relabelproof --version
-          uv run relabelproof --help
-          uv run relabelproof check tests/fixtures/good.yml
-          uv run relabelproof simulate tests/fixtures/good.yml --labels '{"__name__":"up","job":"api","instance":"localhost:9090"}'
+          uv run relabelaudit --version
+          uv run relabelaudit --help
+          uv run relabelaudit check tests/fixtures/good.yml
+          uv run relabelaudit simulate tests/fixtures/good.yml --labels '{"__name__":"up","job":"api","instance":"localhost:9090"}'

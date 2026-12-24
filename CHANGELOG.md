@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.1.0] - 2026-12-24
 
 ### Added
-- Initial release of `relabelproof` by Baysöz Labs <baysozlabs@proton.me>.
+- Initial release of `relabelaudit` by Baysöz Labs <baysozlabs@proton.me>.
 - Offline Prometheus relabel config parser for common YAML shapes.
 - Static lint rules RP001-RP015 for conformance and footguns.
 - Deterministic relabel simulator for core actions.

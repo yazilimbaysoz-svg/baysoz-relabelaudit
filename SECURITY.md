@@ -1,6 +1,6 @@
 # Security Policy
 
-**Project:** relabelproof  
+**Project:** relabelaudit  
 **Maintainer:** Baysöz Labs <baysozlabs@proton.me>
 
 ## Supported versions
@@ -23,7 +23,7 @@ We will acknowledge reports and work on a fix. Please do not open public issues 
 
 ## Security model
 
-relabelproof is an offline CLI/library. It:
+relabelaudit is an offline CLI/library. It:
 
 - reads local YAML/JSON inputs provided by the operator
 - performs deterministic static analysis and simulation

@@ -1,4 +1,4 @@
-# Plan — relabelproof
+# Plan — relabelaudit
 
 **Baysöz Labs** <baysozlabs@proton.me>
 
@@ -9,7 +9,7 @@ Deliver a production-grade, offline, deterministic CLI/library that lints Promet
 ## Delivered (v0.1.0)
 
 - [x] Market research and architecture docs
-- [x] Python package (`src/relabelproof`) with CLI entrypoint
+- [x] Python package (`src/relabelaudit`) with CLI entrypoint
 - [x] YAML parsing for common relabel config shapes
 - [x] Static rule engine RP001-RP015
 - [x] Deterministic simulator for core actions

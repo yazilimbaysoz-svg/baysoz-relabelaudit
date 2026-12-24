@@ -83,7 +83,7 @@ def build_report(findings: list[Finding], source: str, rule_count: int) -> dict[
     warnings = sum(1 for f in findings if f.severity == "warning")
     infos = sum(1 for f in findings if f.severity == "info")
     return {
-        "tool": "relabelproof",
+        "tool": "relabelaudit",
         "version": __version__,
         "vendor": "Baysöz Labs",
         "contact": "baysozlabs@proton.me",
@@ -116,7 +116,7 @@ def build_simulation_report(
             }
         )
     return {
-        "tool": "relabelproof",
+        "tool": "relabelaudit",
         "version": __version__,
         "vendor": "Baysöz Labs",
         "contact": "baysozlabs@proton.me",
@@ -134,7 +134,7 @@ def build_simulation_report(
 
 def report_to_text(report: dict[str, Any]) -> str:
     lines: list[str] = []
-    lines.append(f"relabelproof {report['version']} — {report['vendor']} <{report['contact']}>")
+    lines.append(f"relabelaudit {report['version']} — {report['vendor']} <{report['contact']}>")
     lines.append(f"Source: {report['source']}")
     lines.append(f"Rules:  {report['rule_count']}")
     if "summary" in report:
@@ -183,7 +183,7 @@ def report_to_sarif(report: dict[str, Any]) -> dict[str, Any]:
                 "shortDescription": {"text": rid},
                 "fullDescription": {"text": f["message"]},
                 "defaultConfiguration": {"level": _sarif_level(f["severity"])},
-                "helpUri": "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof",
+                "helpUri": "https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit",
                 "properties": {"tags": ["prometheus", "relabel", "observability", "ci"]},
             }
         results.append(
@@ -216,9 +216,9 @@ def report_to_sarif(report: dict[str, Any]) -> dict[str, Any]:
             {
                 "tool": {
                     "driver": {
-                        "name": "relabelproof",
+                        "name": "relabelaudit",
                         "version": report.get("version", __version__),
-                        "informationUri": "https://github.com/yazilimbaysoz-svg/baysoz-relabelproof",
+                        "informationUri": "https://github.com/yazilimbaysoz-svg/baysoz-relabelaudit",
                         "organization": "Baysöz Labs",
                         "rules": list(rules_meta.values()),
                     }

@@ -1,5 +1,5 @@
-from relabelproof.engine import load_rules_from_yaml_text
-from relabelproof.simulator import simulate
+from relabelaudit.engine import load_rules_from_yaml_text
+from relabelaudit.simulator import simulate
 
 
 def test_simulate_drop():
